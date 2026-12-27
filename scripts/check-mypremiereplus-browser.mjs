@@ -141,9 +141,12 @@ try {
     if (route.endsWith(".html")) {
       const toggle=page.locator(".project-nav-toggle");
       await toggle.click(); assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+      const promo=page.locator('.project-nav a[href="https://mypremiereplus.tv"]');
+      await expectCount(promo,1);
+      assert.equal(await promo.innerText(),"MyPremierePlus+");
+      assert.equal(await promo.isVisible(),true);
       await page.keyboard.press("Escape"); assert.equal(await toggle.getAttribute("aria-expanded"),"false");
       assert.equal(await toggle.evaluate(el=>el===document.activeElement),true);
-      await expectCount(page.locator('.project-nav a[href*="mypremiereplus"]'),0);
     }
     assert.deepEqual(errors,[],`${route} application errors`);
     await page.screenshot({path:path.join(qa,route.endsWith(".html")?"article-mobile.png":"launcher-mobile.png"),fullPage:true});

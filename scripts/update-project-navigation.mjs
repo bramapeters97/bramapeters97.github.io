@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const pages = [
   'amstroll.html',
   'honeymoon.html',
-  'uwvmonitorarbeidgezondheid.html', 'lelibrambas-plus.html',
+  'uwvmonitorarbeidgezondheid.html', 'lelibrambas-plus.html', 'mypremiereplus.html',
   'tuelearningdashboard.html', 'theemotionaldrone.html',
   'doulauxuicasestudy.html', 'vinobo.html',
   'reimaginingspotifypodcasts.html', 'raspberriesshoppingassistant.html',
@@ -14,6 +14,7 @@ const featured = [
   ['Lost In Translation™', 'https://lostintranslation.nl', 'bot'],
   ['UWV Monitor', 'uwvmonitorarbeidgezondheid.html', 'dashboard'],
   ['LELIBRAMBAS+', 'lelibrambas-plus.html', 'tv'],
+  ['MyPremierePlus+', 'https://mypremiereplus.tv', 'clapperboard'],
   ['TU/e Dashboard', 'tuelearningdashboard.html', 'graduation'],
 ];
 const additional = [
@@ -35,6 +36,7 @@ const projectIcons = {
   dashboard: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12m4-4 2-3 3 1"/>',
   bot: '<rect x="4" y="7" width="16" height="14" rx="3"/><path d="M12 3v4M1 11v6m22-6v6M9 17h6"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/>',
   tv: '<rect x="3" y="7" width="18" height="14" rx="3"/><path d="m8 3 4 4 4-4"/>',
+  clapperboard: '<path d="M3 9h18v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Zm0 0L2 5l18-4 1 4L3 9Zm4-1 2-4m4 3 2-4m-5 10 5 3-5 3Z"/>',
   graduation: '<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v7"/>',
   drone: '<rect x="8" y="8" width="8" height="8" rx="2"/><path d="m6 6 3 3m6 6 3 3M6 18l3-3m6-6 3-3"/><circle cx="4" cy="4" r="3"/><circle cx="20" cy="4" r="3"/><circle cx="4" cy="20" r="3"/><circle cx="20" cy="20" r="3"/>',
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',

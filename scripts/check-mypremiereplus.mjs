@@ -39,7 +39,7 @@ const article = fs.readFileSync(path.join(root, "mypremiereplus.html"), "utf8");
 const nav = (html) => html.match(/<header class="project-nav"[\s\S]*?<\/header>/)?.[0];
 assert.ok(nav(reference));
 assert.equal(nav(article), nav(reference).replace(/ aria-current="page"/g, ""), "Portfolio navbar differs from reference");
-assert.doesNotMatch(nav(article), /mypremiereplus/i, "New project unexpectedly added to navbar");
+assert.match(nav(article), /<a href="https:\/\/mypremiereplus\.tv">[^<]*<svg[^>]*class="project-nav-icon project-nav-item-icon"[\s\S]*?<span>MyPremierePlus\+<\/span><\/a>/, "Missing MyPremierePlus+ promo link and movie icon in the navbar");
 const total = files.reduce((sum, file) => sum + fs.statSync(path.join(root, file)).size, 0);
 console.log(`PASS: ${files.length} public artifacts, ${references} local references with exact casing, matching portfolio navbar, no excluded implementation references.`);
 console.log(`Public artifact size: ${(total / 1024 / 1024).toFixed(2)} MiB (including screenshots and local sample).`);
