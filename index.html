@@ -82,34 +82,28 @@ body.portfolio-home::before {
 .top-project .section-title { margin: 0; text-transform: none; }
 .top-project-label { font-weight: 400; }
 .top-project-showcase {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  min-height: clamp(356px, 25vw, 359px);
-  padding: clamp(1rem, 2.1vw, 1.4rem);
+  display: grid;
   overflow: hidden;
   border: 1px solid rgba(190,204,220,.62);
   border-radius: 15px;
   background: #101923;
   box-shadow: 0 18px 42px rgba(72,92,122,.12);
 }
-@media (max-width: 1189px) {
-  .top-project-showcase { min-height: 336px; }
-}
-@media (max-width: 979px) {
-  .top-project-showcase { min-height: 350px; }
+.top-project-artwork,
+.top-project-cta {
+  grid-area: 1 / 1;
 }
 .top-project-artwork {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
+}
+#mypremiereplus .article-wrapper img {
+  object-position: left center;
 }
 .top-project-cta {
   position: relative;
+  place-self: end;
+  margin: clamp(.85rem, 2.1vw, 1.4rem);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -660,7 +654,7 @@ A curious mind, a soft spot for good UX, and a healthy intolerance for unnecessa
       <section class="top-project" id="top-project" aria-labelledby="top-project-title">
         <div class="section-title icon-title portfolio" id="top-project-title"><span class="top-project-label">Top Project | </span><strong>MyPremierePlus&trade;</strong></div>
         <div class="top-project-showcase">
-          <img class="top-project-artwork" src="assets/img/mypremiereplus.png" alt="MyPremierePlus on iPhone, iPad and Apple TV" width="1672" height="941" />
+          <img class="top-project-artwork" src="assets/img/mypremiereplus.png" alt="MyPremierePlus showcase" width="1200" height="630" />
           <a class="top-project-cta" href="https://mypremiereplus.tv"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Visit Promo Page</a>
         </div>
       </section>
@@ -695,7 +689,7 @@ A curious mind, a soft spot for good UX, and a healthy intolerance for unnecessa
           </article>
           <article class="portfolio-card" data-project="mypremiereplus" id="mypremiereplus" data-categories="Web Development,Data Analytics,App Development,Business Intelligence,AI,Cloud Data">
             <div class="article-wrapper">
-              <figure><img src="assets/img/mypremiereplus.png" alt="mypremiereplus" /></figure>
+              <figure><img src="assets/img/mypremiereplus.png" alt="MyPremierePlus logo beside a lakeside sunset" /></figure>
               <div class="article-body">
                 <h2>MyPremiere+™ | IN APP STORE SOON</h2>
                 <p>Turn digitized VHS tapes, ancient AVI-videos in your Dropbox, or unorganized iCloud memories into your own Netflix-style home cinema. MyPremiere+ let's you customize your own private archive, build themed collections, provide movie recommendations tailored to members of your family, or switch between TV-style channels broadcasting your personal archive. MyPremiere+ is Apple approved and available soon on iPhone, iPad and Apple TV. Your own streaming platform, casting <b>you</b>. </p>
