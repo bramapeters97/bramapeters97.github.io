@@ -37,8 +37,7 @@ body.portfolio-home::before {
 }
 .portfolio-home .container { position: relative; z-index: 1; }
 .portfolio-home button, .portfolio-home input, .portfolio-home select,
-.portfolio-home textarea, .portfolio-home .portfolio-filter,
-.portfolio-home .lit-badge, .portfolio-home .lit-kicker { font-family: inherit; }
+.portfolio-home textarea, .portfolio-home .portfolio-filter { font-family: inherit; }
 .portfolio-home [hidden] { display: none !important; }
 .icon-definitions { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ui-icon {
@@ -80,182 +79,78 @@ body.portfolio-home::before {
 }
 .top-project-slot:empty { display: none; }
 .top-project { display: grid; gap: 1rem; min-width: 0; }
-.top-project .section-title { margin: 0; }
+.top-project .section-title { margin: 0; text-transform: none; }
 .top-project-label { font-weight: 400; }
-.top-project .lit-hero {
+.top-project-showcase {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 60%) minmax(0, 40%);
-  gap: clamp(.65rem, 1.25vw, .9rem);
-  min-height: clamp(260px, 29vw, 320px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  min-height: clamp(356px, 25vw, 359px);
   padding: clamp(1rem, 2.1vw, 1.4rem);
-  margin-bottom: 0;
   overflow: hidden;
   border: 1px solid rgba(190,204,220,.62);
   border-radius: 15px;
-  background: url("assets/img/lostintranslation_background.jpg") center right / cover no-repeat;
-  box-shadow: 0 18px 42px rgba(72,92,122,.12), inset 0 1px 0 rgba(255,255,255,.8);
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  background: #101923;
+  box-shadow: 0 18px 42px rgba(72,92,122,.12);
 }
-.top-project .lit-hero::before {
-  content: "";
+@media (max-width: 1189px) {
+  .top-project-showcase { min-height: 336px; }
+}
+@media (max-width: 979px) {
+  .top-project-showcase { min-height: 350px; }
+}
+.top-project-artwork {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, rgba(255,255,255,.82) 0%, rgba(255,255,255,.68) 34%, rgba(255,255,255,.22) 70%, rgba(255,255,255,.04) 100%),
-    linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.2));
-  pointer-events: none;
-}
-.lit-content,
-.lit-action-panel {
-  position: relative;
-  z-index: 1;
-}
-.lit-content {
-  align-self: center;
-  max-width: 100%;
-  padding: clamp(.2rem, .8vw, .5rem);
-}
-.lit-lockup,
-.lit-sub {
-  width: min(100%, 520px);
-}
-.lit-lockup {
-  display: grid;
-  grid-template-columns: clamp(76px, 9.2vw, 104px) minmax(0, 1fr);
-  align-items: stretch;
-  gap: clamp(.75rem, 1.6vw, 1.1rem);
-}
-.lit-mark {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 10px 20px rgba(40,65,95,.16));
+  object-fit: cover;
+  object-position: center top;
 }
-.lit-wordmark {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  text-align: left;
-  color: #18202b;
-}
-.lit-name {
-  margin: 0;
-  font-family: "Manrope", "Inter", "SF Pro Text", system-ui, sans-serif;
-  font-size: clamp(1.55rem, 3.15vw, 2.55rem);
-  font-weight: 900;
-  line-height: .96;
-  letter-spacing: -.04em;
-  color: #151b24;
-  white-space: nowrap;
-}
-.lit-slogan {
-  margin-top: clamp(.25rem, .8vw, .45rem);
-  font-family: "Manrope", "Inter", "SF Pro Text", system-ui, sans-serif;
-  font-size: clamp(.82rem, 1.4vw, 1.1rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: 0;
-  color: #232b35;
-}
-.lit-sub {
-  margin: 0;
-  padding: clamp(2rem, 3.8vw, 2.55rem) 0 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-family: "Manrope", "Inter", "SF Pro Text", system-ui, sans-serif;
-  font-size: clamp(.86rem, 1.15vw, .98rem);
-  font-weight: 300;
-  line-height: 1.42;
-  color: #25313f;
-}
-.lit-action-panel {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  gap: .48rem;
-}
-.lit-steps {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: .28rem;
-  align-content: start;
-  flex: 1 1 auto;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.lit-step {
-  display: flex;
-  align-items: flex-start;
-  gap: .45rem;
-  min-width: 0;
-  padding: .6rem .65rem;
-  border: 1px solid rgba(255,255,255,.48);
-  border-radius: 14px;
-  background: rgba(255,255,255,.72);
-  box-shadow: 0 10px 24px rgba(65,85,116,.1), inset 0 1px 0 rgba(255,255,255,.72);
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  opacity: 1;
-  transform: none;
-}
-.lit-step-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  border-radius: 50%;
-  font-size: .78rem;
-  font-weight: 800;
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.36), 0 5px 14px rgba(30,45,70,.12);
-}
-.lit-step:nth-child(1) .lit-step-number { background: #ff454f; }
-.lit-step:nth-child(2) .lit-step-number { background: #20bde9; }
-.lit-step:nth-child(3) .lit-step-number { background: #f4cc21; color: #172033; }
-.lit-step-body { min-width: 0; }
-.lit-step-label {
-  color: #152238;
-  font-size: clamp(.84rem, 1.08vw, .95rem);
-  font-weight: 750;
-  line-height: 1.2;
-}
-.lit-step-copy {
-  margin: .35rem 0 0;
-  color: #4d5868;
-  font-size: clamp(.76rem, .9vw, .84rem);
-  font-weight: 400;
-  line-height: 1.35;
-  white-space: nowrap;
-}
-.lit-cta {
+.top-project-cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .55rem;
-  width: 100%;
   min-height: 48px;
-  padding: .82rem 1.25rem;
-  border: 1px solid rgba(255,255,255,.16);
+  padding: .72rem 1.15rem;
+  border: 1px solid #ffe4a0;
   border-radius: 999px;
-  background: linear-gradient(180deg, #1d2a37, #0d1721);
-  color: #fff;
+  background: linear-gradient(145deg, #fff1bb, #ffca60 48%, #e9a629);
+  color: #291a05;
   font-weight: 800;
   font-size: clamp(.82rem, 1.15vw, .95rem);
+  text-align: center;
   text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 14px 28px rgba(18,28,40,.26);
+  box-shadow: 0 4px 16px rgba(22,12,2,.48);
+  transition: filter .2s ease, transform .2s ease;
 }
-.lit-cta:hover,
-.lit-cta:focus-visible {
-  color: #fff;
-  transform: translateY(-1px);
+.top-project-cta:focus-visible {
+  outline: 2px solid #fff1bb;
+  outline-offset: 4px;
+  box-shadow: 0 0 20px rgba(255,186,60,.75);
+}
+@media (hover: hover) {
+  .top-project-cta:hover {
+    color: #291a05;
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+    animation: top-project-glow 1.25s ease-in-out infinite;
+  }
+}
+@keyframes top-project-glow {
+  0%, 100% { box-shadow: 0 0 12px rgba(255,186,60,.66), 0 0 0 0 rgba(255,213,122,.44); }
+  50% { box-shadow: 0 0 32px rgba(255,186,60,.96), 0 0 0 6px rgba(255,213,122,.16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-project-cta { transition: none; }
+  .top-project-cta:hover {
+    transform: none;
+    animation: none;
+    box-shadow: 0 0 20px rgba(255,186,60,.75);
+  }
 }
 .portfolio-section {
   position: relative;
@@ -365,37 +260,6 @@ body.portfolio-home::before {
   backdrop-filter: blur(30px) saturate(155%);
   -webkit-backdrop-filter: blur(30px) saturate(155%);
 }
-/* Lost In Translation logo / wordmark */
-.lit-name {
-  font-family: "Inter", sans-serif;
-  font-weight: 800;
-}
-
-/* Slogan */
-.lit-slogan {
-  font-family: "Inter", sans-serif;
-  font-weight: 300;
-}
-
-/* Main body copy */
-.lit-sub {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-  line-height: 1.6;
-
-}
-
-/* Step titles */
-.lit-step-label {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 700;
-}
-
-/* Step descriptions */
-.lit-step-copy {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-weight: 400;
-}
 @media (hover:hover) {
   .portfolio-home .contact-card:hover,
   .portfolio-home .education-card:hover {
@@ -430,6 +294,13 @@ body.portfolio-home::before {
 @media (hover:hover) {
   .portfolio-card.portfolio-card--disabled:hover, .portfolio-card.portfolio-card--disabled:focus-visible {
     transform: none; box-shadow: none; z-index: auto;
+  }
+}
+/* Restore the shared hover lift once a card has been revealed. */
+@media (min-width: 601px) and (hover: hover) and (pointer: fine) {
+  .portfolio-home.motion-ready .portfolio-card.motion-visible:not(.portfolio-card--disabled):hover:not(:active) {
+    transform: scale(1.035);
+    transition-delay: 0s;
   }
 }
 @media (min-width:901px) {
@@ -512,28 +383,6 @@ body.portfolio-home::before {
   .experience-item .exp-title { font-size: .9rem; }
   .experience-description { font-size: .84rem; }
   .top-project .section-title { font-size: .95rem; line-height: 1.4; }
-  .top-project .lit-hero {
-    min-height: 0;
-    padding: .9rem;
-    border-radius: 14px;
-    grid-template-columns: 1fr;
-    gap: .75rem;
-  }
-  .top-project .lit-hero::before {
-    background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.2));
-  }
-  .lit-content { padding: .35rem; }
-  .lit-lockup,
-  .lit-sub { width: min(100%, 320px); }
-  .lit-lockup { grid-template-columns: 64px minmax(0,1fr); gap: .7rem; }
-  .lit-name { font-size: clamp(1.35rem, 6.6vw, 1.95rem); }
-  .lit-slogan { font-size: clamp(.72rem, 3.5vw, .92rem); }
-  .lit-sub { font-size: .86rem; line-height: 1.38; }
-  .lit-action-panel { gap: .6rem; }
-  .lit-step { padding: .6rem; }
-  .lit-step-label { font-size: .9rem; }
-  .lit-step-copy { white-space: normal; }
-  .lit-cta { width: 100%; min-height: 46px; }
   .portfolio-grid { grid-template-columns: minmax(0,1fr); gap: .65rem; }
   .portfolio-grid .portfolio-card { width: 100%; min-height: 0; padding: 0; border-radius: 11px; }
   .portfolio-grid .article-wrapper figure { min-height: 0; aspect-ratio: 16 / 9; }
@@ -809,38 +658,10 @@ A curious mind, a soft spot for good UX, and a healthy intolerance for unnecessa
  <!-- One featured project: moved into the portfolio on mobile, never duplicated. -->
     <div id="desktop-top-project-slot" class="top-project-slot">
       <section class="top-project" id="top-project" aria-labelledby="top-project-title">
-        <div class="section-title icon-title portfolio" id="top-project-title"><span class="top-project-label">Top Project | </span>Lost In Translation&trade;</div>
-        <div class="lit-hero">
-          <div class="lit-content">
-            <div class="lit-lockup" aria-label="Lost In Translation">
-              <img class="lit-mark" src="assets/img/lostintranslation_symbol.svg" alt="" aria-hidden="true" />
-              <div class="lit-wordmark">
-                <h2 class="lit-name">Lost In Translation&trade;</h2>
-                <div class="lit-slogan">Global Transit Local Nonsense</div>
-              </div>
-            </div>
-            <p class="lit-sub">Some very questionable AI-travel assistants have gone off the rails &mdash; dramatic, blunt, over-polite, perhaps even a little tipsy, depending on who&rsquo;s helping you navigate the city. From their glorious incompetence comes a gift worth getting lost for...</p>
-          </div>
-          <div class="lit-action-panel">
-            <ol class="lit-steps" aria-label="How it works">
-              <li class="lit-step"><span class="lit-step-number">01</span><div class="lit-step-body"><div class="lit-step-label">&#128205; Choose your city</div><p class="lit-step-copy">Amsterdam to Tokyo, they&rsquo;ll map it beautifully</p></div></li>
-              <li class="lit-step">
-                <span class="lit-step-number">02</span>
-                <div class="lit-step-body">
-                  <div class="lit-step-label">&#129489;&#8205;&#128188; Select an assistant</div>
-                  <p class="lit-step-copy">Watch them butcher it</p>
-                </div>
-              </li>
-              <li class="lit-step">
-                <span class="lit-step-number">03</span>
-                <div class="lit-step-body">
-                  <div class="lit-step-label">&#128444;&#65039; Frame the evidence</div>
-                  <p class="lit-step-copy">Personalized &lsquo;art&rsquo; shipped worldwide</p>
-                </div>
-              </li>
-            </ol>
-            <a class="lit-cta" href="https://lostintranslation.nl" aria-label="Visit LostInTranslation.nl"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span>Visit LostInTranslation.nl</span></a>
-          </div>
+        <div class="section-title icon-title portfolio" id="top-project-title"><span class="top-project-label">Top Project | </span><strong>MyPremierePlus&trade;</strong></div>
+        <div class="top-project-showcase">
+          <img class="top-project-artwork" src="assets/img/mypremiereplus.png" alt="MyPremierePlus on iPhone, iPad and Apple TV" width="1672" height="941" />
+          <a class="top-project-cta" href="https://mypremiereplus.tv"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Visit Promo Page</a>
         </div>
       </section>
     </div>
@@ -872,7 +693,7 @@ A curious mind, a soft spot for good UX, and a healthy intolerance for unnecessa
               </div>
             </div>
           </article>
-                    <article class="portfolio-card" data-project="mypremiereplus" id="mypremiereplus" data-categories="Web Development,Data Analytics,App Development,Business Intelligence,AI,Cloud Data">
+          <article class="portfolio-card" data-project="mypremiereplus" id="mypremiereplus" data-categories="Web Development,Data Analytics,App Development,Business Intelligence,AI,Cloud Data">
             <div class="article-wrapper">
               <figure><img src="assets/img/mypremiereplus.png" alt="mypremiereplus" /></figure>
               <div class="article-body">
@@ -1092,7 +913,7 @@ A curious mind, a soft spot for good UX, and a healthy intolerance for unnecessa
   const desktopSlot = document.getElementById('desktop-top-project-slot');
   const mobileSlot = document.getElementById('mobile-top-project-slot');
   const filterBar = document.querySelector('[data-portfolio-filter]');
-  const featuredCard = document.querySelector('[data-project="lost-in-translation"]');
+  const featuredCard = document.querySelector('[data-project="mypremiereplus"]');
   function syncFeaturedVisibility() {
     const selected = filterBar.querySelector('[aria-pressed="true"]');
     const category = selected ? selected.dataset.filter : 'all';
@@ -1244,21 +1065,6 @@ A curious mind, a soft spot for good UX, and a healthy intolerance for unnecessa
 })();
 function downloadPDF() { window.location.href = 'assets/pdf/bapeters_cv.pdf'; }
 // Native stretched links make portfolio cards work without JavaScript.
-// LIT step reveal, scoped to the featured project.
-(function () {
-  const steps = document.querySelectorAll('.lit-steps .lit-step');
-  if (!steps.length) return;
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    steps.forEach(step => step.classList.add('in-view')); return;
-  }
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
-    });
-  }, { threshold: 0.35 });
-  steps.forEach(step => observer.observe(step));
-})();
-
   </script>
   <script src="assets/js/cookie-banner.js"></script>
 </body>
